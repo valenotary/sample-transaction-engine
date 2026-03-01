@@ -1,0 +1,4 @@
+/target
+.idea/
+# ignore test inputs
+*.csv

@@ -1,0 +1,12 @@
+[package]
+name = "sample-transaction-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+csv = "1.4.0"
+serde = { version = "1.0.228", features = ["derive"] }
+rust_decimal = "1.40"
+
+thiserror = "2.0.18"
+anyhow = "1.0.102"
