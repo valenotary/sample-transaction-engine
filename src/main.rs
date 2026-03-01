@@ -29,13 +29,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut wtr = csv::Writer::from_writer(io::stdout());
     for (&client_id, account) in processor.accounts() {
-        wtr.serialize(Balance {
-            client: client_id,
-            available: account.available,
-            held: account.held,
-            total: account.total,
-            locked: account.locked,
-        })?;
+        wtr.serialize(Balance::new(client_id, account.clone()))?;
     }
     wtr.flush()?;
 
