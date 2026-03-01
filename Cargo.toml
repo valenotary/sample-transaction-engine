@@ -9,4 +9,4 @@ serde = { version = "1.0.228", features = ["derive"] }
 rust_decimal = "1.40"
 
 thiserror = "2.0.18"
-anyhow = "1.0.102"
+tempfile = "3.10"
