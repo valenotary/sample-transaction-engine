@@ -12,8 +12,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .trim(csv::Trim::All)
         .from_path(input_file_path)?;
 
+    // tracks all input transactions and generates a list of balances for each client.
     let mut processor = Processor::new();
 
+    // I'm making a strong assumption that if there is any kind of error parsing, we want to abort
+    // processing the transaction CSV immediately.
     for result in input_csv_reader.deserialize::<RawTransaction>() {
         match result {
             Ok(raw) => match Transaction::try_from(raw) {
